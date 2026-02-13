@@ -1,0 +1,480 @@
+body{
+    background-color: #E0E0E0;
+}
+.encabezado {
+    background-image: url("imagenes/Encabezado 1.png");
+    background-size: cover;      /* que cubra todo */
+    background-position: center; /* centrada */
+    background-repeat: no-repeat;
+
+    height: 120px;       
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    padding-bottom: 20px;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    margin-top: 2px;
+    padding-top: 0px;
+}
+
+.logo_img{
+        height: 60px;
+    margin-right: 10px;
+    margin-top: 0px;
+}
+
+.titulo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 10px;
+}
+.t{
+    
+    font-family: 'Poppins', 'Montserrat', 'Inter', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 600;          /* fuerte pero elegante */
+    letter-spacing: 1px;       /* aire ejecutivo */
+    color: #1f2937;            /* gris corporativo */
+    text-transform: uppercase;
+    position: relative;
+}
+
+.t::after{
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 100%;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        to right,
+        rgba(0,0,0,0),
+        #d50000,
+        rgba(0,0,0,0)
+    );     
+    animation: tituloLinea 3s linear infinite;
+}
+@keyframes tituloLinea {
+    0% {
+        transform: translateX(-100vw);
+    }
+    100% {
+        transform: translateX(20vw);
+    }
+}
+
+:root {
+    --primary-color: #D50000;
+    --white: #fff;
+    --text-black: #000;
+    --text-gray: #777;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ===== BASE ===== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #eaeaf4;
+}
+
+.principal{
+    display: grid;
+    grid-template-columns: 27% 42% 29%;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    align-items: stretch;
+}
+
+
+.principal > * {
+    min-width: 0;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    width: 100%;
+    
+}
+
+.controll {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;     
+    
+}
+
+/* ===== CALENDARIO ===== */
+.calendar {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 15px;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* ===== HEADER ===== */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 10px 12px;
+    border-radius: 8px;
+    overflow: visible;
+}
+
+/* ===== MES ===== */
+.month-picker-container {
+    position: relative;
+}
+
+.month-picker {
+    cursor: pointer;
+    font-weight: bold;
+    user-select: none;
+}
+
+/* ===== LISTA DE MESES (FLOTANTE) ===== */
+.month-list {
+    position: absolute;
+    top: 120%;
+    left: 0;
+
+    background: var(--primary-color);
+    padding: 12px;
+    border-radius: 10px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+
+    z-index: 9999;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+.month-list.hiding {
+    display: none;
+}
+
+/* BOTONES DE MES */
+.month-list div {
+    background: var(--white);
+    color: var(--text-black);
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.month-list div:hover {
+    background: #ffd6d6;
+}
+
+/* ===== AÑO ===== */
+.year-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.year-change {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ===== SEMANA ===== */
+.calendar-week-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-top: 12px;
+    font-weight: bold;
+    color: var(--text-gray);
+}
+
+/* ===== DÍAS ===== */
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-top: 6px;
+}
+
+.calendar-days div {
+    padding: 10px 0;
+    cursor: pointer;
+    color: var(--text-black);
+    border-radius: 6px;
+}
+
+.calendar-days div:hover {
+    background: #eef;
+}
+
+/* DÍA ACTUAL */
+.calendar-days div.current-date {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.events-container {
+    width: 100%; 
+    
+    overflow-y: auto;
+
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.events-day {
+    margin-bottom: 20px;
+}
+
+.events-day h4 {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: #D50000;
+}
+
+.event {
+    background: #f7f7f7;
+    border-left: 4px solid #D50000;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+}
+
+.event-time {
+    font-size: 0.75rem;
+    color: #777;
+}
+
+.container-info {
+    display: flex;
+    flex-direction: column;
+    width: 100%;          
+    height: 100%;         
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+h2{
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    padding-bottom: 20px;
+}
+
+p{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+}
+
+/* columna del icono */
+.logo_calen{
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+}
+
+
+.label{
+    width: 220px;              
+    
+    padding-left: 12px;
+}
+
+/* negritas */
+strong{
+    font-size: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.text{
+    flex: 1;
+    text-align: left;  
+    line-height: 1.5;
+}
+
+.text.descripcion{
+    height: 110px;              
+    overflow-y: auto;           
+    text-align: right;
+    line-height: 1.5;
+}
+
+
+.container-tres {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mapa,
+.extra {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    height: 50%;
+}
+
+.mapa{
+    align-items: center;
+    
+}
+
+.mapa iframe {
+    width: 100%;
+    height: 85%;
+    flex: 1;                 
+    border: 0;
+    border-radius: 12px;
+}
+
+.extra{
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+button{
+    width:80;
+    height:30%;
+    background:  #D50000 ;
+    border-style: none;
+    color:#fff;
+    font-size: 23px;
+    letter-spacing: 3px;
+    font-family: 'Lato';
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    padding: 0px;
+    overflow: hidden;
+    transition: all .5s;
+    box-shadow: 0px 1px 2px rgba(0,0,0,.2);
+}
+
+button span{
+    position: absolute;
+    display: block;
+}
+button span:nth-child(1){
+    height: 3px;
+    width:200px;
+    top:0px;
+    left:-200px;
+    background: linear-gradient(to right, rgba(0,0,0,0), #f6e58d);
+    border-top-right-radius: 1px;
+    border-bottom-right-radius: 1px;
+    animation: span1 2s linear infinite;
+    animation-delay: 1s;
+}
+
+@keyframes span1{
+    0%{
+        left:-200px
+    }
+    100%{
+        left:200px;
+    }
+}
+button span:nth-child(2){
+    height: 70px;
+    width: 3px;
+    top:-70px;
+    right:0px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0), #f6e58d);
+    border-bottom-left-radius: 1px;
+    border-bottom-right-radius: 1px;
+    animation: span2 2s linear infinite;
+    animation-delay: 2s;
+}
+@keyframes span2{
+    0%{
+        top:-70px;
+    }
+    100%{
+        top:70px;
+    }
+}
+button span:nth-child(3){
+    height:3px;
+    width:200px;
+    right:-200px;
+    bottom: 0px;
+    background: linear-gradient(to left, rgba(0,0,0,0), #f6e58d);
+    border-top-left-radius: 1px;
+    border-bottom-left-radius: 1px;
+    animation: span3 2s linear infinite;
+    animation-delay: 3s;
+}
+@keyframes span3{
+    0%{
+        right:-200px;
+    }
+    100%{
+        right: 200px;
+    }
+}
+
+button span:nth-child(4){
+    height:70px;
+    width:3px;
+    bottom:-70px;
+    left:0px;
+    background: linear-gradient(to top, rgba(0,0,0,0), #f6e58d);
+    border-top-right-radius: 1px;
+    border-top-left-radius: 1px;
+    animation: span4 2s linear infinite;
+    animation-delay: 4s;
+}
+@keyframes span4{
+    0%{
+        bottom: -70px;
+    }
+    100%{
+        bottom:70px;
+    }
+}
+
+button:hover{
+    transition: all .5s;
+    transform: rotate(-3deg) scale(1.1);
+    box-shadow: 0px 3px 5px rgba(0,0,0,.4);
+}
+button:hover span{
+    animation-play-state: paused;
+}

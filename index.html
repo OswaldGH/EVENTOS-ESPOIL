@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Progemación de eventos tecnicos</title>
+        <link rel="stylesheet" href="reset.css">
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+
+
+    <body>
+
+        <header class="encabezado">
+            <div class="logo">  </div>
+        </header>
+
+        <main>
+            <section class="titulo">
+                <h1 class = "t"> Calendario de eventos </h1>
+            </section>
+
+            <section>
+                <div class="principal">
+
+                    <!-- COLUMNA 1 -->
+                    <div class="container">
+                        <div class="controll">
+
+                            <div class="calendar">
+                                <div class="calendar-header">
+                                    <div class="month-picker-container">
+                                        <span class="month-picker" id="month-picker">January</span>
+                                        <div class="month-list hiding" id="month-list"></div>
+                                    </div>
+
+                                    <div class="year-picker">
+                                        <span class="year-change" id="pre-year">&lt;</span>
+                                        <span id="year"></span>
+                                        <span class="year-change" id="next-year">&gt;</span>
+                                    </div>
+                                </div>
+
+                                <div class="calendar-body">
+                                    <div class="calendar-week-days">
+                                        <div>Sun</div><div>Mon</div><div>Tue</div>
+                                        <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                                    </div>
+                                    <div class="calendar-days"></div>
+                                </div>
+                            </div>
+
+                            <div class="events-container">
+                                <div class="events-day">
+                                    <h4>Hoy · 18 Septiembre</h4>
+
+                                    <div class="event">
+                                        Reunión de proyecto
+                                        <div class="event-time">09:00 - 10:00</div>
+                                    </div>
+
+                                    <div class="event">
+                                        Llamada con cliente
+                                        <div class="event-time">13:30</div>
+                                    </div>
+                                </div>
+
+                                <div class="events-day">
+                                    <h4>Mañana · 19 Septiembre</h4>
+                                    <div class="event">
+                                        Presentación técnica
+                                        <div class="event-time">11:00</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA 2 -->
+                    <div class="container-info">
+                        <h2>Datos del evento</h2>
+
+                        <p>
+                            <img src="imagenes/nombre.png" class="logo_calen">
+                            <span class="label">
+                                <strong>Nombre del evento:</strong>
+                            </span>
+                            <span class="text">
+                                Congreso Internacional de Ductos Edición 2025
+                            </span>
+                        </p>
+
+                        <p>
+                            <img src="imagenes/calendario.png" class="logo_calen">
+                            <span class="label">
+                                <strong>Fecha:</strong>
+                            </span>
+                            <span class="text">
+                                20 al 22 noviembre 2025
+                            </span>
+                        </p>
+
+                        <p>
+                            <iframe src="https://free.timeanddate.com/clock/ia9548g5/n155/szw60/szh60/hocfff/hbw0/cf100/hgr0/fas20/facfff/fdi86/mqc000/mqs2/mql3/mqw4/mqd70/mhc000/mhs2/mhl3/mhw4/mhd70/mmv0/hwm2/hhs3/hhw8/hms3/hmw8/hss3/hsw8"
+                                frameborder="0" width="50" height="50"></iframe>
+                            <span class="label">
+                                <strong>Duración:</strong>
+                            </span>
+                            <span class="text">        
+                                3 días
+                            </span>
+                        </p>
+
+                        <p>
+                            <img src="imagenes/Ubi.png" class="logo_calen">
+                            <span class="label">
+                                <strong>Ubicación:</strong>
+                            </span>
+                            <span class="text">
+                                World Trade Center Veracruz
+                            </span>
+                        </p>
+
+                        <p>
+                            <img src="imagenes/billete.png" class="logo_calen">
+                            <span class="label">
+                                <strong>Costo:</strong>
+                            </span>
+                            <span class="text">
+                                Acceso congresista: 530.17 USD
+                            </span>
+                        </p>
+
+                        <p>
+                            <img src="imagenes/documentos.png" class="logo_calen">
+                            <span class="label">
+                                <strong>Descripción:</strong>
+                            </span>
+                            <span class="text" id="descripcion">
+                                International Conference on Energy Industry, 
+                                Markets & Renewable Energy (ICEIMRE) 2026 
+                                (confirmación de fechas sin costo detallado disponible)
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="container-tres">
+                        <div class="mapa">
+                            <h2>Ubicación</h2>
+                            <iframe
+                                src="https://www.google.com/maps?q=World+Trade+Center+Veracruz&output=embed"
+                                loading="lazy">
+                            </iframe>
+                        </div>
+
+                        <div class="extra">
+                                <button class="slide_left" id="play-video">
+                                    Sitio web
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </button>
+
+                                <button class="slide_left" id="play-video">
+                                    Registro
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            
+        </main>
+
+        <footer>
+
+        </footer>
+
+    <script src="calendario.js"></script>
+    </body>
+
+</html>
